@@ -38,6 +38,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavController
 import ca.devmesh.seerrtv.BuildConfig
 import ca.devmesh.seerrtv.data.ApiResult
+import ca.devmesh.seerrtv.data.serverMessage
 import ca.devmesh.seerrtv.model.Media
 import ca.devmesh.seerrtv.model.MediaDetails
 import ca.devmesh.seerrtv.model.MediaInfo
@@ -62,6 +63,7 @@ import ca.devmesh.seerrtv.ui.components.MediaCard
 import ca.devmesh.seerrtv.ui.components.MediaDetailsActionButtons
 import ca.devmesh.seerrtv.ui.components.MediaDetailsContentLayout
 import ca.devmesh.seerrtv.ui.components.MediaDetailsCarousels
+import ca.devmesh.seerrtv.ui.components.arrRemovalTarget
 import ca.devmesh.seerrtv.ui.components.findTrailerUrl
 import ca.devmesh.seerrtv.ui.components.getActionButtonStates
 import ca.devmesh.seerrtv.ui.components.getTrailerYouTubeVideoId
@@ -79,6 +81,7 @@ import ca.devmesh.seerrtv.model.SimilarMediaItem
 import coil3.compose.AsyncImage
 import coil3.ImageLoader
 import coil3.request.ImageRequest
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlin.time.Duration.Companion.milliseconds
@@ -194,6 +197,9 @@ private fun scrollTargetPercent(maxValue: Int, percent: Int): Int =
  */
 private const val TOP_ANCHORED_BUTTON_ROWS = 2
 
+/** How long Remove waits for the confirming second press; matches the request popup's delete. */
+private const val REMOVE_ARM_MS = 5_000L
+
 @Composable
 fun MediaDetails(
     context: Context,
@@ -215,6 +221,9 @@ fun MediaDetails(
     val refreshManager = remember { RefreshManager() }
     val focusManager = remember { FocusManager() }
     var showMessage by remember { mutableStateOf<String?>(null) }
+    var removeArmed by remember { mutableStateOf(false) }
+    var removeDisarmJob by remember { mutableStateOf<Job?>(null) }
+    var removeInFlight by remember { mutableStateOf(false) }
 
     // Determine if we're returning from PersonScreen ONCE at entry to avoid re-creating flows on focus changes
     val isReturningFromPersonScreenAtEntry = remember(mediaId, mediaType) {
@@ -1033,6 +1042,19 @@ fun MediaDetails(
                 val isInWatchlist = remember(watchlistMembership, media.id, detailsMediaType) {
                     viewModel.isInWatchlist(media.id, detailsMediaType)
                 }
+                // Same rule as Seerr's web UI: admins, and only when Radarr/Sonarr has the title.
+                val isAdmin = CommonUtil.hasAnyPermission(viewModel.getCurrentUserPermissions() ?: 0, Permission.ADMIN)
+                val removeMediaInfo = media.mediaInfo
+                val removeIs4k = arrRemovalTarget(removeMediaInfo?.serviceId, removeMediaInfo?.serviceId4k)
+                val showRemoveButton = isAdmin && removeMediaInfo != null && removeIs4k != null
+                val removeArrName = (if (removeIs4k == true) "4K " else "") +
+                    if (media.mediaType == MediaType.TV) "Sonarr" else "Radarr"
+                LaunchedEffect(stateManager.currentFocusArea) {
+                    if (stateManager.currentFocusArea != FocusArea.REMOVE_FROM_LIBRARY && removeArmed) {
+                        removeDisarmJob?.cancel()
+                        removeArmed = false
+                    }
+                }
 
                 // Dynamic focus order for new action buttons
                 val actionButtonStates = getActionButtonStates(
@@ -1069,6 +1091,9 @@ fun MediaDetails(
                     }
                     if (actionButtonStates["trailer"]?.isVisible == true) {
                         add(FocusArea.TRAILER)
+                    }
+                    if (showRemoveButton) {
+                        add(FocusArea.REMOVE_FROM_LIBRARY)
                     }
                 }
 
@@ -1343,6 +1368,7 @@ fun MediaDetails(
                             FocusArea.REQUEST_HD, FocusArea.REQUEST_4K, FocusArea.REQUEST_SINGLE,
                             FocusArea.MANAGE_HD, FocusArea.MANAGE_4K, FocusArea.MANAGE_SINGLE,
                             FocusArea.WATCHLIST_ACTION,
+                            FocusArea.REMOVE_FROM_LIBRARY,
                             FocusArea.TRAILER -> {
                                 // Up should move to the first half (left) of the previous action group
                                 val target = prevActionGroupFirst(stateManager.currentFocusArea)
@@ -1483,6 +1509,7 @@ fun MediaDetails(
                             FocusArea.REQUEST_HD, FocusArea.REQUEST_4K, FocusArea.REQUEST_SINGLE,
                             FocusArea.MANAGE_HD, FocusArea.MANAGE_4K, FocusArea.MANAGE_SINGLE,
                             FocusArea.WATCHLIST_ACTION,
+                            FocusArea.REMOVE_FROM_LIBRARY,
                             FocusArea.TRAILER -> {
                                 // Down should move to the first half (left) of the next action group
                                 val target = nextActionGroupFirst(stateManager.currentFocusArea)
@@ -1671,7 +1698,7 @@ fun MediaDetails(
                                 }
                             }
 
-                            FocusArea.WATCHLIST_ACTION -> {
+                            FocusArea.WATCHLIST_ACTION, FocusArea.REMOVE_FROM_LIBRARY -> {
                                 if (stateManager.hasTags) {
                                     stateManager.currentFocusArea = FocusArea.TAGS
                                     stateManager.selectedTagIndex =
@@ -1899,6 +1926,43 @@ fun MediaDetails(
                                     stateManager.is4kRequest,
                                     null
                                 )
+                            }
+
+                            FocusArea.REMOVE_FROM_LIBRARY -> {
+                                if (showRemoveButton && !removeInFlight) {
+                                    if (!removeArmed) {
+                                        removeArmed = true
+                                        removeDisarmJob?.cancel()
+                                        removeDisarmJob = coroutineScope.launch {
+                                            delay(REMOVE_ARM_MS)
+                                            removeArmed = false
+                                        }
+                                    } else {
+                                        removeDisarmJob?.cancel()
+                                        removeArmed = false
+                                        removeInFlight = true
+                                        coroutineScope.launch {
+                                            val result = viewModel.removeFromArr(removeMediaInfo.id, removeIs4k)
+                                            removeInFlight = false
+                                            when (result) {
+                                                is ApiResult.Success -> {
+                                                    showMessage = context.getString(
+                                                        R.string.remove_from_arr_success,
+                                                        removeArrName
+                                                    )
+                                                    viewModel.forceRefreshMediaDetails(mediaId, mediaType)
+                                                }
+                                                is ApiResult.Error -> {
+                                                    showMessage = context.getString(
+                                                        R.string.remove_from_arr_failed,
+                                                        result.serverMessage()
+                                                    )
+                                                }
+                                                is ApiResult.Loading -> {}
+                                            }
+                                        }
+                                    }
+                                }
                             }
 
                             FocusArea.WATCHLIST_ACTION -> {
@@ -2298,6 +2362,10 @@ fun MediaDetails(
                                         has4kCapability = has4kCapability,
                                         showWatchlistButton = showWatchlistButton,
                                         isInWatchlist = isInWatchlist,
+                                        showRemoveButton = showRemoveButton,
+                                        removeLabel = context.getString(R.string.action_remove_from_arr, removeArrName),
+                                        removeArmed = removeArmed,
+                                        removeInFlight = removeInFlight,
                                         onFocusChange = { newFocus ->
                                             stateManager.currentFocusArea = newFocus
                                         },
@@ -2382,6 +2450,7 @@ fun MediaDetails(
                         FocusArea.MANAGE_4K,
                         FocusArea.MANAGE_SINGLE,
                         FocusArea.WATCHLIST_ACTION,
+                        FocusArea.REMOVE_FROM_LIBRARY,
                         FocusArea.TRAILER,
                             -> {
                             // The 4K half of a split Request used to be excluded from auto-scroll
@@ -2422,6 +2491,7 @@ fun MediaDetails(
                                 if (actionButtonStates["trailer"]?.isVisible == true) {
                                     add(listOf(FocusArea.TRAILER))
                                 }
+                                if (showRemoveButton) add(listOf(FocusArea.REMOVE_FROM_LIBRARY))
                             }
                             val rowIndex = buttonRows
                                 .indexOfFirst { stateManager.currentFocusArea in it }

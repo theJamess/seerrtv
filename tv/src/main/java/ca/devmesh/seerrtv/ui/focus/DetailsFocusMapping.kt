@@ -28,6 +28,7 @@ fun DetailsFocusState.toFocusArea(): Int = when (this) {
     DetailsFocusState.Manage4K -> FocusArea.MANAGE_4K
     DetailsFocusState.ManageSingle -> FocusArea.MANAGE_SINGLE
     DetailsFocusState.WatchlistAction -> FocusArea.WATCHLIST_ACTION
+    DetailsFocusState.RemoveFromLibrary -> FocusArea.REMOVE_FROM_LIBRARY
     DetailsFocusState.Trailer -> FocusArea.TRAILER
     DetailsFocusState.Issue -> FocusArea.ISSUE
     // Declared but never set; fold onto the halves they represent rather than losing the focus.
@@ -57,6 +58,7 @@ fun Int.toDetailsFocusState(): DetailsFocusState? = when (this) {
     FocusArea.MANAGE_4K -> DetailsFocusState.Manage4K
     FocusArea.MANAGE_SINGLE -> DetailsFocusState.ManageSingle
     FocusArea.WATCHLIST_ACTION -> DetailsFocusState.WatchlistAction
+    FocusArea.REMOVE_FROM_LIBRARY -> DetailsFocusState.RemoveFromLibrary
     FocusArea.TRAILER -> DetailsFocusState.Trailer
     FocusArea.ISSUE -> DetailsFocusState.Issue
     else -> null

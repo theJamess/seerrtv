@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+### Added: Remove a title from Radarr/Sonarr on its details screen
+
+- **Change** – For admins, the details screen of a title that Radarr or Sonarr has now ends with **Remove from Radarr** (or Sonarr, or 4K Radarr/Sonarr when only the 4K copy is there). It does what the same button in Seerr's web UI does: the title and its files are removed there, and Seerr marks it deleted. Until now this was only reachable from the Manage popup, which exists only for titles that have a request, so anything added straight in Radarr/Sonarr couldn't be removed from the TV.
+
+- **Behaviour** – Removing can't be undone, so the first press arms the button ("Press again to remove") for 5 seconds, the same as deleting from the Manage popup, and moving away disarms it. The button shows "Removing…" while the request runs. The result is shown afterwards; on failure the message is Seerr's own (for example "No Radarr server configured to delete media files"). The details then reload.
+
 ## 0.35.3
 
 ### Fixed: Movies and Series lost their place after opening a title further down

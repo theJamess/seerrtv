@@ -2897,6 +2897,23 @@ class SeerrViewModel @Inject constructor(
         return Pair(null, null)
     }
 
+    /** "Remove from Radarr/Sonarr" as in Seerr's web UI: removes the title and its files there. */
+    suspend fun removeFromArr(mediaInfoId: Int, is4k: Boolean): ApiResult<Unit> {
+        val result = apiService.deleteMediaFile(mediaInfoId.toString(), is4k)
+        when (result) {
+            is ApiResult.Success -> setRefreshRequired(true)
+            is ApiResult.Error -> {
+                Log.e("SeerrTV", "Remove from *arr failed for media $mediaInfoId (4k=$is4k): " +
+                    "HTTP ${result.statusCode} ${result.exception.message}")
+                if (handleApiError(result.exception, result.statusCode)) {
+                    authErrorState.showError()
+                }
+            }
+            is ApiResult.Loading -> {}
+        }
+        return result
+    }
+
     fun deleteMediaFile(mediaId: String) {
         setLastAction {
             viewModelScope.launch {

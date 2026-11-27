@@ -90,6 +90,8 @@ import kotlinx.coroutines.withContext
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonElement
+import kotlinx.serialization.json.contentOrNull
+import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
 import kotlinx.serialization.modules.polymorphic
 import kotlinx.serialization.modules.SerializersModule
@@ -133,6 +135,17 @@ sealed class ApiResult<out T> {
     // recomposition that built one restarted effects keyed on it (e.g. CarouselSection's
     // LaunchedEffect(apiResult), which triggers load-more).
     data object Loading : ApiResult<Nothing>()
+}
+
+/** Seerr's `message` from the error response, else the HTTP status, else the exception text. */
+fun ApiResult.Error.serverMessage(): String {
+    val body = exception.message?.substringAfter(" - ", missingDelimiterValue = "").orEmpty()
+    val message = if (body.startsWith("{")) {
+        runCatching { Json.parseToJsonElement(body).jsonObject["message"]?.jsonPrimitive?.contentOrNull }.getOrNull()
+    } else {
+        null
+    }
+    return message ?: statusCode?.let { "HTTP $it" } ?: exception.message.orEmpty()
 }
 
 data class PaginationInfo(
@@ -2768,8 +2781,10 @@ class SeerrApiService @Inject constructor(
         return executeApiCall("request/$requestId/$statusString", HttpMethod.Post)
     }
 
-    suspend fun deleteMediaFile(mediaId: String): ApiResult<Unit> {
-        return executeApiCall("media/$mediaId/file", HttpMethod.Delete)
+    /** Removes the title, with its files, from Radarr/Sonarr ([is4k]: the 4K server). */
+    suspend fun deleteMediaFile(mediaId: String, is4k: Boolean = false): ApiResult<Unit> {
+        val query = if (is4k) "?is4k=true" else ""
+        return executeApiCall("media/$mediaId/file$query", HttpMethod.Delete)
     }
 
     suspend fun deleteMedia(mediaId: String): ApiResult<Unit> {

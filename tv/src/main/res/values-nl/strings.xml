@@ -18,9 +18,14 @@
     <string name="category_watchlist">Je kijklijst</string>
     <string name="action_add_to_watchlist">Aan kijklijst toevoegen</string>
     <string name="action_remove_from_watchlist">Van kijklijst verwijderen</string>
+    <string name="action_remove_from_arr">Verwijderen uit %1$s</string>
+    <string name="action_remove_confirm">Druk nogmaals om te verwijderen</string>
+    <string name="action_removing">Verwijderen…</string>
     <string name="watchlist_added_success">Toegevoegd aan kijklijst</string>
     <string name="watchlist_removed_success">Verwijderd uit kijklijst</string>
     <string name="watchlist_update_failed">Kijklijst bijwerken mislukt</string>
+    <string name="remove_from_arr_failed">Verwijderen mislukt: %1$s</string>
+    <string name="remove_from_arr_success">Verwijderd uit %1$s</string>
     <string name="category_upcomingMovies">Aankomende Films</string>
     <string name="category_upcomingSeries">Aankomende Series</string>
     <!-- Common Strings -->

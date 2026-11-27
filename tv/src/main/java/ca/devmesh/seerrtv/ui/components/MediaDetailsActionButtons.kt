@@ -13,7 +13,7 @@ import ca.devmesh.seerrtv.viewmodel.SeerrViewModel
 
 /**
  * Action buttons section for MediaDetails screen
- * Displays Play, Request, Manage, and Trailer buttons based on media state
+ * Displays Play, Request, Manage, Remove and Trailer buttons based on media state
  */
 @Composable
 fun MediaDetailsActionButtons(
@@ -25,6 +25,10 @@ fun MediaDetailsActionButtons(
     has4kCapability: Boolean,
     showWatchlistButton: Boolean,
     isInWatchlist: Boolean,
+    showRemoveButton: Boolean,
+    removeLabel: String,
+    removeArmed: Boolean,
+    removeInFlight: Boolean,
     onFocusChange: (Int) -> Unit,
     context: Context
 ) {
@@ -89,6 +93,17 @@ fun MediaDetailsActionButtons(
             Spacer(modifier = Modifier.height(8.dp))
             ActionTrailerButton(
                 isFocused = (currentFocusArea == FocusArea.TRAILER),
+                context = context
+            )
+        }
+
+        if (showRemoveButton) {
+            Spacer(modifier = Modifier.height(8.dp))
+            ActionRemoveButton(
+                isFocused = (currentFocusArea == FocusArea.REMOVE_FROM_LIBRARY),
+                label = removeLabel,
+                armed = removeArmed,
+                inFlight = removeInFlight,
                 context = context
             )
         }

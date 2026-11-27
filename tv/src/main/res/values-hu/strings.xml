@@ -19,9 +19,14 @@
     <string name="category_watchlist">Kívánságlistád</string>
     <string name="action_add_to_watchlist">Hozzáadás a kívánságlistához</string>
     <string name="action_remove_from_watchlist">Eltávolítás a kívánságlistáról</string>
+    <string name="action_remove_from_arr">Eltávolítás innen: %1$s</string>
+    <string name="action_remove_confirm">Nyomd meg újra az eltávolításhoz</string>
+    <string name="action_removing">Eltávolítás…</string>
     <string name="watchlist_added_success">Hozzáadva a kívánságlistához</string>
     <string name="watchlist_removed_success">Eltávolítva a kívánságlistáról</string>
     <string name="watchlist_update_failed">A kívánságlista frissítése sikertelen</string>
+    <string name="remove_from_arr_failed">Nem sikerült eltávolítani: %1$s</string>
+    <string name="remove_from_arr_success">Eltávolítva innen: %1$s</string>
     <string name="category_upcomingMovies">Hamarosan érkező filmek</string>
     <string name="category_upcomingSeries">Hamarosan érkező sorozatok</string>
 

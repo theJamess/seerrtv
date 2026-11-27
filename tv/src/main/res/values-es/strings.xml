@@ -18,9 +18,14 @@
     <string name="category_watchlist">Tu lista de seguimiento</string>
     <string name="action_add_to_watchlist">Agregar a la lista de seguimiento</string>
     <string name="action_remove_from_watchlist">Quitar de la lista de seguimiento</string>
+    <string name="action_remove_from_arr">Quitar de %1$s</string>
+    <string name="action_remove_confirm">Pulsa otra vez para quitar</string>
+    <string name="action_removing">Quitando…</string>
     <string name="watchlist_added_success">Agregado a la lista de seguimiento</string>
     <string name="watchlist_removed_success">Quitado de la lista de seguimiento</string>
     <string name="watchlist_update_failed">No se pudo actualizar la lista de seguimiento</string>
+    <string name="remove_from_arr_failed">No se pudo quitar: %1$s</string>
+    <string name="remove_from_arr_success">Quitado de %1$s</string>
     <string name="category_upcomingMovies">Próximas Películas</string>
     <string name="category_upcomingSeries">Próximas Series</string>
     <!-- Common Strings -->

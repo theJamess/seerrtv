@@ -152,6 +152,7 @@ sealed class DetailsFocusState {
     object Manage4K : DetailsFocusState()
     object ManageSingle : DetailsFocusState()
     object WatchlistAction : DetailsFocusState()
+    object RemoveFromLibrary : DetailsFocusState()
     object Trailer : DetailsFocusState()
     
     // Issue button focus areas
@@ -176,6 +177,7 @@ sealed class DetailsFocusState {
         is Manage4K -> "Manage4K"
         is ManageSingle -> "ManageSingle"
         is WatchlistAction -> "WatchlistAction"
+        is RemoveFromLibrary -> "RemoveFromLibrary"
         is Trailer -> "Trailer"
         is Issue -> "Issue"
         is PlayIssueSplitLeft -> "PlayIssueSplitLeft"
