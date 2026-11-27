@@ -32,6 +32,13 @@
 - **Change** – For admins, the details screen of a title that Radarr or Sonarr has now ends with **Remove from Radarr** (or Sonarr, or 4K Radarr/Sonarr when only the 4K copy is there). It does what the same button in Seerr's web UI does: the title and its files are removed there, and Seerr marks it deleted. Until now this was only reachable from the Manage popup, which exists only for titles that have a request, so anything added straight in Radarr/Sonarr couldn't be removed from the TV.
 
 - **Behaviour** – Removing can't be undone, so the first press arms the button ("Press again to remove") for 5 seconds, the same as deleting from the Manage popup, and moving away disarms it. The button shows "Removing…" while the request runs. The result is shown afterwards; on failure the message is Seerr's own (for example "No Radarr server configured to delete media files"). The details then reload.
+### Fixed: Play in Jellyfin opened Jellyfin's home screen instead of the title
+
+- **Symptom** – On a Jellyfin-backed server, **Play in Jellyfin** opened the Jellyfin app on its home screen, not on the movie or series, for titles that Radarr or Sonarr manage.
+
+- **Root cause** – The item id handed to Jellyfin came from `externalServiceId`, which in Seerr is the title's id in Radarr/Sonarr, a small number. Jellyfin for Android TV reads the id as a UUID, so it ignored it and opened home.
+
+- **Fix** – The id comes from Seerr's `jellyfinMediaId`, falling back to the id in the media URL as before. `JellyfinPlayItemTest` checks that the Jellyfin id wins over the Radarr/Sonarr one.
 
 ## 0.35.3
 

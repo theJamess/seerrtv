@@ -125,12 +125,9 @@ private fun getPlexPlayUrl(mediaInfo: MediaInfo): String? {
     return null
 }
 
-private fun getJellyfinPlayUrl(mediaInfo: MediaInfo): String? {
-    // First try externalServiceId (Overseerr provides this)
-    val externalServiceId = mediaInfo.externalServiceId
-    if (externalServiceId != null) {
-        return externalServiceId.toString()
-    }
+internal fun getJellyfinPlayUrl(mediaInfo: MediaInfo): String? {
+    // externalServiceId is the Radarr/Sonarr id, not a Jellyfin item id.
+    mediaInfo.jellyfinMediaId?.takeIf { it.isNotBlank() }?.let { return it }
 
     // Fallback to mediaUrl parsing (Jellyseerr style)
     val mediaUrl = mediaInfo.mediaUrl ?: return null
