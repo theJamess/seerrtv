@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased
+
+### Fixed: Changing the sort while the grid was loading was ignored
+
+- **Symptom** – On Movies or Series, picking a different sort (or changing a filter) while a page was still loading left the grid in the previous order, under the new sort's name. Sometimes the grid emptied instead.
+
+- **Root cause** – A new browse request returned early when another load was in flight, after the grid had already been cleared and the new sort recorded. The load in flight then filled the grid with the old order. A load cancelled mid-request could also come back as an error and clear the grid.
+
+- **Fix** – Each new browse cancels the previous load and gets a generation number. Results, errors and the loading state from an older generation are ignored. Loading the next page while one is in flight is still skipped, as before.
+
 ## 0.35.3
 
 ### Fixed: Movies and Series lost their place after opening a title further down

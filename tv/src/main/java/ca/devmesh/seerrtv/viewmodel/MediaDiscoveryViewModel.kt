@@ -92,6 +92,9 @@ class MediaDiscoveryViewModel @Inject constructor(
     val showAuthenticationError = authErrorState.showAuthenticationError
 
     private var searchJob: Job? = null
+    // Each browse request cancels the previous one; results from an older generation are dropped.
+    private var browseJob: Job? = null
+    private var browseGeneration = 0L
     private var lastAction: (() -> Unit)? = null
     private var currentQuery: String = ""
     private var currentDiscoveryMode: DiscoveryMode = DiscoveryMode.NONE
@@ -424,14 +427,14 @@ class MediaDiscoveryViewModel @Inject constructor(
                     val filters = _currentFilters.value
                     val sort = _currentSort.value
                     if (filters != null) {
-                        loadMoviesWithBrowse(filters, sort, true)
+                        loadMoviesWithBrowse(filters, sort, loadMore = true, generation = browseGeneration)
                     }
                 }
                 DiscoveryMode.TV_BROWSE -> {
                     val filters = _currentFilters.value
                     val sort = _currentSort.value
                     if (filters != null) {
-                        loadSeriesWithBrowse(filters, sort, true)
+                        loadSeriesWithBrowse(filters, sort, loadMore = true, generation = browseGeneration)
                     }
                 }
                 DiscoveryMode.NONE -> {
@@ -803,8 +806,10 @@ class MediaDiscoveryViewModel @Inject constructor(
         }
 
         setLastAction {
-            viewModelScope.launch {
-                loadMoviesWithBrowse(filters, sort, loadMore)
+            browseJob?.cancel()
+            val generation = ++browseGeneration
+            browseJob = viewModelScope.launch {
+                loadMoviesWithBrowse(filters, sort, loadMore, generation)
             }
         }
     }
@@ -834,8 +839,10 @@ class MediaDiscoveryViewModel @Inject constructor(
         }
 
         setLastAction {
-            viewModelScope.launch {
-                loadSeriesWithBrowse(filters, sort, loadMore)
+            browseJob?.cancel()
+            val generation = ++browseGeneration
+            browseJob = viewModelScope.launch {
+                loadSeriesWithBrowse(filters, sort, loadMore, generation)
             }
         }
     }
@@ -1097,18 +1104,25 @@ class MediaDiscoveryViewModel @Inject constructor(
         
 
 
-    private suspend fun loadMoviesWithBrowse(filters: BrowseModels.MediaFilters, sort: BrowseModels.SortOption, loadMore: Boolean = false) {
-        if (_isLoading.value) return
+    private suspend fun loadMoviesWithBrowse(
+        filters: BrowseModels.MediaFilters,
+        sort: BrowseModels.SortOption,
+        loadMore: Boolean,
+        generation: Long
+    ) {
+        if (loadMore && _isLoading.value) return
         
         _isLoading.value = true
         
         try {
-            when (val result = apiService.browseMedia(
+            val result = apiService.browseMedia(
                 mediaType = MediaType.MOVIE,
                 filters = filters,
                 sort = sort,
                 loadMore = loadMore
-            )) {
+            )
+            if (generation != browseGeneration) return
+            when (result) {
                 is ApiResult.Success -> {
                     val newResults = result.data.results.map { it.toSearchResult("movie") }
                     
@@ -1148,23 +1162,32 @@ class MediaDiscoveryViewModel @Inject constructor(
                 }
             }
         } finally {
-            _isLoading.value = false
-            lastLoadTimestamp = System.currentTimeMillis()
+            if (generation == browseGeneration) {
+                _isLoading.value = false
+                lastLoadTimestamp = System.currentTimeMillis()
+            }
         }
     }
 
-    private suspend fun loadSeriesWithBrowse(filters: BrowseModels.MediaFilters, sort: BrowseModels.SortOption, loadMore: Boolean = false) {
-        if (_isLoading.value) return
+    private suspend fun loadSeriesWithBrowse(
+        filters: BrowseModels.MediaFilters,
+        sort: BrowseModels.SortOption,
+        loadMore: Boolean,
+        generation: Long
+    ) {
+        if (loadMore && _isLoading.value) return
         
         _isLoading.value = true
         
         try {
-            when (val result = apiService.browseMedia(
+            val result = apiService.browseMedia(
                 mediaType = MediaType.TV,
                 filters = filters,
                 sort = sort,
                 loadMore = loadMore
-            )) {
+            )
+            if (generation != browseGeneration) return
+            when (result) {
                 is ApiResult.Success -> {
                     val newResults = result.data.results.map { it.toSearchResult("tv") }
                     
@@ -1204,8 +1227,10 @@ class MediaDiscoveryViewModel @Inject constructor(
                 }
             }
         } finally {
-            _isLoading.value = false
-            lastLoadTimestamp = System.currentTimeMillis()
+            if (generation == browseGeneration) {
+                _isLoading.value = false
+                lastLoadTimestamp = System.currentTimeMillis()
+            }
         }
     }
 
