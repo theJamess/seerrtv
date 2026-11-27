@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- LOCAL ONLY (never PR'd): tells the dev build apart from the official app on the TV. -->
+<resources>
+    <string name="app_name">SeerrTV (dev)</string>
+</resources>

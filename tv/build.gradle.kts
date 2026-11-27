@@ -96,6 +96,11 @@ android {
         }
     }
     buildTypes {
+        // LOCAL ONLY (never PR'd): the debug build installs beside the official app as
+        // "SeerrTV (dev)" instead of clashing with its signature.
+        debug {
+            applicationIdSuffix = ".dev"
+        }
         release {
             // Play flags apps whose DEX is under-optimised once they exceed 10 MB uncompressed;
             // SeerrTV ships 34.4 MB, and with R8 off the obfuscation score sat at 1% against a
