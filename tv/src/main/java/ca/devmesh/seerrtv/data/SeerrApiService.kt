@@ -3839,7 +3839,8 @@ class SeerrApiService @Inject constructor(
         // Jellyseerr uses 'studio' parameter (singular) - only one studio allowed
         params.add("studio=${filters.studio}")
     } else if (mediaType == MediaType.TV && filters.networks.isNotEmpty()) {
-        params.add("with_networks=${filters.networks.joinToString("|")}")
+        // Seerr's discover/tv takes one `network` id and rejects unknown parameters such as with_networks.
+        params.add("network=${filters.networks.first()}")
     }
     
     // Add watch provider filters

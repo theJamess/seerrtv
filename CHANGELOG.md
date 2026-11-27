@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased
+
+### Fixed: Series title sort did nothing, and the Networks filter emptied the grid
+
+- **Symptom** – On Series, sorting by Title A→Z or Z→A kept the popularity order. Picking a network in the filters showed an empty grid. On Movies, the release date order didn't always match the years on the cards.
+
+- **Root cause** – Seerr checks `sortBy` against a separate list for movies and series and quietly falls back to popularity for anything else. The title sort sent `original_title`, which is on the movie list only. The Networks filter sent `with_networks`, which isn't a Seerr parameter, and Seerr rejects requests with parameters it doesn't know. The movie release date sort used `release_date`, which orders by any regional release, while the cards and the date filter use the primary release date.
+
+- **Fix** – Series sort by title with `original_name`. The Networks filter sends Seerr's `network` id and, like Studios, takes one network, because that is what Seerr accepts. Movies sort by `primary_release_date`. `SortOptionSeerrKeysTest` checks every offered sort against Seerr's lists.
+
 ## 0.35.3
 
 ### Fixed: Movies and Series lost their place after opening a title further down
