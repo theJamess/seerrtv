@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+### Fixed: Deleting from the Manage popup could leave the files behind
+
+- **Symptom** – Deleting a title as an admin from the Manage popup sometimes left it, with its files, in Radarr/Sonarr while it disappeared from Seerr. Nothing said the delete had failed.
+
+- **Root cause** – The popup sent "remove from Radarr/Sonarr" and "clear the Seerr record" at the same time and didn't check either. When the record went first, Seerr no longer knew the title and the removal failed with a 404. It also always removed the regular copy, even from a 4K request's popup.
+
+- **Fix** – The removal goes first, for the request's own copy (regular or 4K), and the record is cleared only once it has succeeded. If it fails, Seerr's message is shown and the popup stays open.
+
 ### Added: Remove a title from Radarr/Sonarr on its details screen
 
 - **Change** – For admins, the details screen of a title that Radarr or Sonarr has now ends with **Remove from Radarr** (or Sonarr, or 4K Radarr/Sonarr when only the 4K copy is there). It does what the same button in Seerr's web UI does: the title and its files are removed there, and Seerr marks it deleted. Until now this was only reachable from the Manage popup, which exists only for titles that have a request, so anything added straight in Radarr/Sonarr couldn't be removed from the TV.

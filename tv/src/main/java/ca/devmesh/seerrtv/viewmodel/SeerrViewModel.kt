@@ -2914,55 +2914,6 @@ class SeerrViewModel @Inject constructor(
         return result
     }
 
-    fun deleteMediaFile(mediaId: String) {
-        setLastAction {
-            viewModelScope.launch {
-                try {
-                    Log.d("SeerrTV", "🗑️ Deleting media file: $mediaId")
-
-                    // Store the current items in the list before deletion
-                    val beforeSize = categoryMediaLists[MediaCategory.RECENT_REQUESTS]?.size ?: 0
-
-                    // Delete the media file
-                    apiService.deleteMediaFile(mediaId)
-
-                    // We'll need to refresh the category, but we can't do it without a context
-                    // So we'll set a flag that MainScreen can check
-                    setRefreshRequired(true)
-
-                    // 1. Clear the existing data
-                    categoryMediaLists[MediaCategory.RECENT_REQUESTS]?.clear()
-
-                    // 2. Reset the API pagination
-                    apiService.getRequests(reset = true)
-
-                    // 3. Force a carousel reset
-                    forceCarouselReset(MediaCategory.RECENT_REQUESTS, animate = true)
-
-                    // 4. Check the current size and log for debugging
-                    val afterSize = categoryMediaLists[MediaCategory.RECENT_REQUESTS]?.size ?: 0
-                    Log.d(
-                        "SeerrTV",
-                        "📊 RECENT_REQUESTS size change after media file deletion: $beforeSize -> $afterSize"
-                    )
-
-                    // 5. Emit a carousel update event to force recomposition
-                    _carouselUpdates.value = CarouselUpdateEvent(
-                        category = MediaCategory.RECENT_REQUESTS,
-                        itemsBefore = beforeSize,
-                        itemsAfter = afterSize
-                    )
-
-                } catch (e: Exception) {
-                    Log.e("SeerrTV", "Error deleting media file: ${e.message}")
-                    if (handleApiError(e)) {
-                        authErrorState.showError()
-                    }
-                }
-            }
-        }
-    }
-
     fun deleteMedia(mediaId: String) {
         setLastAction {
             viewModelScope.launch {

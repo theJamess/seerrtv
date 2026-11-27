@@ -3,6 +3,7 @@ package ca.devmesh.seerrtv.ui
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.collectAsState
 import kotlinx.coroutines.flow.flowOf
+import android.widget.Toast
 import android.util.Log
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.tween
@@ -31,6 +32,7 @@ import androidx.compose.ui.unit.dp
 import androidx.activity.compose.BackHandler
 import ca.devmesh.seerrtv.BuildConfig
 import ca.devmesh.seerrtv.data.ApiResult
+import ca.devmesh.seerrtv.data.serverMessage
 import ca.devmesh.seerrtv.data.SeerrApiService
 import ca.devmesh.seerrtv.model.Media
 import ca.devmesh.seerrtv.model.MediaDetails
@@ -391,8 +393,19 @@ fun RequestActionModal(
                                                         Log.d("RequestActionModal", "🗑️ Deleting media with ID: $mediaId")
                                                     }
                                                     
-                                                    // Delete the media and file
-                                                    viewModel?.deleteMediaFile(mediaId)
+                                                    // Files first: clearing the record first makes the file delete 404.
+                                                    val removed = viewModel?.removeFromArr(request.media.id, request.is4k)
+                                                    if (removed is ApiResult.Error) {
+                                                        Toast.makeText(
+                                                            context,
+                                                            context.getString(
+                                                                R.string.remove_from_arr_failed,
+                                                                removed.serverMessage()
+                                                            ),
+                                                            Toast.LENGTH_LONG
+                                                        ).show()
+                                                        return@launch
+                                                    }
                                                     viewModel?.deleteMedia(mediaId)
                                                     
                                                     // Give the backend time to process the deletion
