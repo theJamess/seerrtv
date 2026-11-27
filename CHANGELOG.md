@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased
+
+### Fixed: Play in Jellyfin opened Jellyfin's home screen instead of the title
+
+- **Symptom** – On a Jellyfin-backed server, **Play in Jellyfin** opened the Jellyfin app on its home screen, not on the movie or series, for titles that Radarr or Sonarr manage.
+
+- **Root cause** – The item id handed to Jellyfin came from `externalServiceId`, which in Seerr is the title's id in Radarr/Sonarr, a small number. Jellyfin for Android TV reads the id as a UUID, so it ignored it and opened home.
+
+- **Fix** – The id comes from Seerr's `jellyfinMediaId`, falling back to the id in the media URL as before. `JellyfinPlayItemTest` checks that the Jellyfin id wins over the Radarr/Sonarr one.
+
 ## 0.35.3
 
 ### Fixed: Movies and Series lost their place after opening a title further down

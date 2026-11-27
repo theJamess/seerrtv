@@ -45,6 +45,7 @@ data class MediaInfo(
     val mediaAddedAt: String? = null,
     val serviceId: Int? = null,
     val serviceId4k: Int? = null,
+    val jellyfinMediaId: String? = null,
     val externalServiceId: Int? = null,
     val externalServiceId4k: Int? = null,
     val externalServiceSlug: String? = null,
