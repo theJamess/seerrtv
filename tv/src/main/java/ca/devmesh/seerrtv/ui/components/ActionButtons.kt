@@ -501,6 +501,63 @@ fun ActionTrailerButton(
     }
 }
 
+/** Which copy Remove acts on: false the regular one, true 4K, null when Radarr/Sonarr has neither. */
+internal fun arrRemovalTarget(serviceId: Int?, serviceId4k: Int?): Boolean? = when {
+    serviceId != null -> false
+    serviceId4k != null -> true
+    else -> null
+}
+
+@Composable
+fun ActionRemoveButton(
+    isFocused: Boolean,
+    label: String,
+    armed: Boolean,
+    inFlight: Boolean,
+    context: Context
+) {
+    val buttonText = when {
+        inFlight -> context.getString(R.string.action_removing)
+        armed -> context.getString(R.string.action_remove_confirm)
+        else -> label
+    }
+    val buttonColor = if (armed) Color(0xFFDC2626) else Color(0xFF7F1D1D)
+
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .height(40.dp)
+            .background(
+                buttonColor.copy(alpha = if (isFocused) 0.8f else 1f),
+                RoundedCornerShape(16.dp)
+            )
+            .border(
+                width = if (isFocused) 2.dp else 0.dp,
+                color = if (isFocused) Color.White else Color.Transparent,
+                shape = RoundedCornerShape(16.dp)
+            )
+            .padding(horizontal = 12.dp),
+        contentAlignment = Alignment.Center
+    ) {
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            Icon(
+                AppIcons.Remove,
+                contentDescription = null,
+                tint = Color.White,
+                modifier = Modifier.size(18.dp)
+            )
+            Text(
+                text = buttonText,
+                color = Color.White,
+                style = MaterialTheme.typography.bodySmall
+            )
+        }
+    }
+}
+
 @Composable
 fun ActionWatchlistButton(
     isFocused: Boolean,

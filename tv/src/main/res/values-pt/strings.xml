@@ -18,9 +18,14 @@
     <string name="category_watchlist">Sua lista de observação</string>
     <string name="action_add_to_watchlist">Adicionar a lista de observação</string>
     <string name="action_remove_from_watchlist">Remover da lista de observação</string>
+    <string name="action_remove_from_arr">Remover do %1$s</string>
+    <string name="action_remove_confirm">Pressione novamente para remover</string>
+    <string name="action_removing">Removendo…</string>
     <string name="watchlist_added_success">Adicionado a lista de observação</string>
     <string name="watchlist_removed_success">Removido da lista de observação</string>
     <string name="watchlist_update_failed">Falha ao atualizar a lista de observação</string>
+    <string name="remove_from_arr_failed">Não foi possível remover: %1$s</string>
+    <string name="remove_from_arr_success">Removido do %1$s</string>
     <string name="category_upcomingMovies">Filmes em Breve</string>
     <string name="category_upcomingSeries">Séries em Breve</string>
     <!-- Common Strings -->

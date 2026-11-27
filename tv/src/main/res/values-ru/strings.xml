@@ -19,9 +19,14 @@
     <string name="category_watchlist">Ваш список просмотра</string>
     <string name="action_add_to_watchlist">Добавить в список просмотра</string>
     <string name="action_remove_from_watchlist">Удалить из списка просмотра</string>
+    <string name="action_remove_from_arr">Удалить из %1$s</string>
+    <string name="action_remove_confirm">Нажмите ещё раз для удаления</string>
+    <string name="action_removing">Удаление…</string>
     <string name="watchlist_added_success">Добавлено в список просмотра</string>
     <string name="watchlist_removed_success">Удалено из списка просмотра</string>
     <string name="watchlist_update_failed">Не удалось обновить список просмотра</string>
+    <string name="remove_from_arr_failed">Не удалось удалить: %1$s</string>
+    <string name="remove_from_arr_success">Удалено из %1$s</string>
     <string name="category_upcomingMovies">Ожидаемые фильмы</string>
     <string name="category_upcomingSeries">Ожидаемые сериалы</string>
     

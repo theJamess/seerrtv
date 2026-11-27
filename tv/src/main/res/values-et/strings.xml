@@ -19,9 +19,14 @@
     <string name="category_watchlist">Teie vaatamisloend</string>
     <string name="action_add_to_watchlist">Lisa vaatamisloendisse</string>
     <string name="action_remove_from_watchlist">Eemalda vaatamisloendist</string>
+    <string name="action_remove_from_arr">Eemalda (%1$s)</string>
+    <string name="action_remove_confirm">Eemaldamiseks vajuta uuesti</string>
+    <string name="action_removing">Eemaldamine…</string>
     <string name="watchlist_added_success">Lisatud vaatamisloendisse</string>
     <string name="watchlist_removed_success">Eemaldatud vaatamisloendist</string>
     <string name="watchlist_update_failed">Vaatamisloendi uuendamine ebaõnnestus</string>
+    <string name="remove_from_arr_failed">Eemaldamine ebaõnnestus: %1$s</string>
+    <string name="remove_from_arr_success">Eemaldatud (%1$s)</string>
     <string name="category_upcomingMovies">Tulevased filmid</string>
     <string name="category_upcomingSeries">Tulevased sarjad</string>
     

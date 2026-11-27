@@ -19,9 +19,14 @@
     <string name="category_watchlist">La tua watchlist</string>
     <string name="action_add_to_watchlist">Aggiungi alla watchlist</string>
     <string name="action_remove_from_watchlist">Rimuovi dalla watchlist</string>
+    <string name="action_remove_from_arr">Rimuovi da %1$s</string>
+    <string name="action_remove_confirm">Premi di nuovo per rimuovere</string>
+    <string name="action_removing">Rimozione…</string>
     <string name="watchlist_added_success">Aggiunto alla watchlist</string>
     <string name="watchlist_removed_success">Rimosso dalla watchlist</string>
     <string name="watchlist_update_failed">Impossibile aggiornare la watchlist</string>
+    <string name="remove_from_arr_failed">Impossibile rimuovere: %1$s</string>
+    <string name="remove_from_arr_success">Rimosso da %1$s</string>
     <string name="category_upcomingMovies">Film in arrivo</string>
     <string name="category_upcomingSeries">Serie TV in arrivo</string>
     

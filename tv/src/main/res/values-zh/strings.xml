@@ -18,9 +18,14 @@
     <string name="category_watchlist">你的观看列表</string>
     <string name="action_add_to_watchlist">添加到观看列表</string>
     <string name="action_remove_from_watchlist">从观看列表移除</string>
+    <string name="action_remove_from_arr">从 %1$s 移除</string>
+    <string name="action_remove_confirm">再按一次以移除</string>
+    <string name="action_removing">正在移除…</string>
     <string name="watchlist_added_success">已添加到观看列表</string>
     <string name="watchlist_removed_success">已从观看列表移除</string>
     <string name="watchlist_update_failed">更新观看列表失败</string>
+    <string name="remove_from_arr_failed">无法移除：%1$s</string>
+    <string name="remove_from_arr_success">已从 %1$s 移除</string>
     <string name="category_upcomingMovies">即将上映的电影</string>
     <string name="category_upcomingSeries">即将上映的剧集</string>
     <!-- Common Strings -->

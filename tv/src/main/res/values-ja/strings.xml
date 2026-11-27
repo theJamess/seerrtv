@@ -18,9 +18,14 @@
     <string name="category_watchlist">ウォッチリスト</string>
     <string name="action_add_to_watchlist">ウォッチリストに追加</string>
     <string name="action_remove_from_watchlist">ウォッチリストから削除</string>
+    <string name="action_remove_from_arr">%1$s から削除</string>
+    <string name="action_remove_confirm">もう一度押すと削除</string>
+    <string name="action_removing">削除中…</string>
     <string name="watchlist_added_success">ウォッチリストに追加しました</string>
     <string name="watchlist_removed_success">ウォッチリストから削除しました</string>
     <string name="watchlist_update_failed">ウォッチリストの更新に失敗しました</string>
+    <string name="remove_from_arr_failed">削除できませんでした: %1$s</string>
+    <string name="remove_from_arr_success">%1$s から削除しました</string>
     <string name="category_upcomingMovies">近日公開の映画</string>
     <string name="category_upcomingSeries">今後のテレビシリーズ</string>
     <!-- Common Strings -->

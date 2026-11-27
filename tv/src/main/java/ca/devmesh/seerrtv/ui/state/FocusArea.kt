@@ -25,6 +25,7 @@ object FocusArea {
     const val TRAILER = 16
     const val ISSUE = 17 // Issue reporting/details
     const val WATCHLIST_ACTION = 18
+    const val REMOVE_FROM_LIBRARY = 19
 
     /**
      * The areas that live in the details screen's action-button column. Which of these exist
@@ -41,6 +42,7 @@ object FocusArea {
         MANAGE_4K,
         MANAGE_SINGLE,
         WATCHLIST_ACTION,
+        REMOVE_FROM_LIBRARY,
         TRAILER
     )
 }
