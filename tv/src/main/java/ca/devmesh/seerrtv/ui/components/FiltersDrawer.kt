@@ -729,13 +729,17 @@ private fun RenderFilterSubScreen(
             )
         }
         FilterScreen.Networks -> {
+            // Single selection, like Studios: Seerr filters by one network.
             val networks by viewModel.availableNetworks.collectAsState()
-            FilterMultiListSelection(
+            FilterListSelection(
                 items = networks,
-                selectedItems = networks.filter { filters.networks.contains(it.id) },
+                selectedItem = networks.find { it.id == filters.networks.firstOrNull() },
                 itemLabel = { it.name },
-                onItemsSelected = { selectedNetworks ->
-                    onFiltersChange(filters.copy(networks = selectedNetworks.map { it.id }))
+                onItemSelected = { network ->
+                    onFiltersChange(filters.copy(networks = listOf(network.id)))
+                },
+                onClear = {
+                    onFiltersChange(filters.copy(networks = emptyList()))
                 },
                 onBack = onBackToCategories
             )

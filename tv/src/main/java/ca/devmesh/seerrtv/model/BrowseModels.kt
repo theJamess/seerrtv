@@ -120,6 +120,19 @@ object BrowseModels {
             override val displayName = "Title Z→A"
             override val apiParameter = "original_title.desc"
         }
+
+        // Seerr accepts original_title only for movies; for series it silently falls back to popularity.
+        @Serializable
+        object SeriesTitleAsc : SortOption() {
+            override val displayName = "Title A→Z"
+            override val apiParameter = "original_name.asc"
+        }
+
+        @Serializable
+        object SeriesTitleDesc : SortOption() {
+            override val displayName = "Title Z→A"
+            override val apiParameter = "original_name.desc"
+        }
         
         @Serializable
         object TMDBRatingDesc : SortOption() {
@@ -137,13 +150,13 @@ object BrowseModels {
         @Serializable
         object ReleaseDateDesc : SortOption() {
             override val displayName = "Release Date ↓"
-            override val apiParameter = "release_date.desc"
+            override val apiParameter = "primary_release_date.desc"
         }
         
         @Serializable
         object ReleaseDateAsc : SortOption() {
             override val displayName = "Release Date ↑"
-            override val apiParameter = "release_date.asc"
+            override val apiParameter = "primary_release_date.asc"
         }
         
         // Series-specific sort options
@@ -189,8 +202,8 @@ object BrowseModels {
                 FirstAirDateAsc,
                 TMDBRatingDesc,
                 TMDBRatingAsc,
-                TitleAsc,
-                TitleDesc
+                SeriesTitleAsc,
+                SeriesTitleDesc
             )
             
             /**
@@ -214,7 +227,9 @@ object BrowseModels {
                 TMDBRatingDesc,
                 TMDBRatingAsc,
                 TitleAsc,
-                TitleDesc
+                TitleDesc,
+                SeriesTitleAsc,
+                SeriesTitleDesc
             )
         }
     }

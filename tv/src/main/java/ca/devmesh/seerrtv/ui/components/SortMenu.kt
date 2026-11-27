@@ -172,8 +172,8 @@ fun SortMenu(
                                                     BrowseModels.SortOption.TMDBRatingAsc
                                                 ),
                                                 sortTitleAz to listOf(
-                                                    BrowseModels.SortOption.TitleAsc,
-                                                    BrowseModels.SortOption.TitleDesc
+                                                    BrowseModels.SortOption.SeriesTitleAsc,
+                                                    BrowseModels.SortOption.SeriesTitleDesc
                                                 )
                                             )
                                         }
@@ -279,8 +279,8 @@ fun SortMenu(
                                 BrowseModels.SortOption.TMDBRatingAsc
                             ),
                             sortTitleAz to listOf(
-                                BrowseModels.SortOption.TitleAsc,
-                                BrowseModels.SortOption.TitleDesc
+                                BrowseModels.SortOption.SeriesTitleAsc,
+                                BrowseModels.SortOption.SeriesTitleDesc
                             )
                         )
                     }
