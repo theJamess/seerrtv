@@ -209,6 +209,8 @@
     <!-- Media Info Table Strings -->
     <string name="mediaInfoTable_budget">预算</string>
     <string name="mediaInfoTable_currentlyStreamingOn">当前在以下平台播放</string>
+    <string name="mediaInfoTable_createdBy">创作者</string>
+    <string name="mediaInfoTable_directedBy">导演</string>
     <string name="mediaInfoTable_firstAirDate">首播日期</string>
     <string name="mediaInfoTable_lastAirDate">最后播出日期</string>
     <string name="mediaInfoTable_more">更多</string>
@@ -227,6 +229,7 @@
     <string name="mediaInfoTable_status">状态</string>
     <string name="mediaInfoTable_studios">制作公司</string>
     <string name="mediaInfoTable_tmdbRating">TMDB评分</string>
+    <string name="mediaInfoTable_writtenBy">编剧</string>
     <!-- Person Screen Strings -->
     <string name="personScreen_alsoKnownAs">又名</string>
     <string name="personScreen_born">出生</string>

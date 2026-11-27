@@ -209,6 +209,8 @@
     <!-- Media Info Table Strings -->
     <string name="mediaInfoTable_budget">Budget</string>
     <string name="mediaInfoTable_currentlyStreamingOn">Momenteel te streamen op</string>
+    <string name="mediaInfoTable_createdBy">Bedacht door</string>
+    <string name="mediaInfoTable_directedBy">Regie</string>
     <string name="mediaInfoTable_firstAirDate">Eerste Uitzenddatum</string>
     <string name="mediaInfoTable_lastAirDate">Laatste Uitzenddatum</string>
     <string name="mediaInfoTable_more">meer</string>
@@ -227,6 +229,7 @@
     <string name="mediaInfoTable_status">Status</string>
     <string name="mediaInfoTable_studios">Studio\'s</string>
     <string name="mediaInfoTable_tmdbRating">TMDB Beoordeling</string>
+    <string name="mediaInfoTable_writtenBy">Scenario</string>
     <!-- Person Screen Strings -->
     <string name="personScreen_alsoKnownAs">Ook Bekend Als</string>
     <string name="personScreen_born">Geboren</string>

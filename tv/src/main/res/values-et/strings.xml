@@ -217,6 +217,8 @@
     <!-- Media Info Table Strings -->
     <string name="mediaInfoTable_budget">Eelarve</string>
     <string name="mediaInfoTable_currentlyStreamingOn">Praegu voogedastatav teenuses</string>
+    <string name="mediaInfoTable_createdBy">Loojad</string>
+    <string name="mediaInfoTable_directedBy">Režii</string>
     <string name="mediaInfoTable_firstAirDate">Esmakordselt eetris</string>
     <string name="mediaInfoTable_lastAirDate">Viimati eetris</string>
     <string name="mediaInfoTable_more">rohkem</string>
@@ -235,6 +237,7 @@
     <string name="mediaInfoTable_status">Staatus</string>
     <string name="mediaInfoTable_studios">Stuudiod</string>
     <string name="mediaInfoTable_tmdbRating">TMDB reiting</string>
+    <string name="mediaInfoTable_writtenBy">Stsenaarium</string>
     
     <!-- Person Screen Strings -->
     <string name="personScreen_alsoKnownAs">Tuntud ka kui</string>

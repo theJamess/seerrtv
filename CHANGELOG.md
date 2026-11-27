@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Added: Who directed and wrote a movie, and who created a series
+
+- **Change** – The details screen's info table now lists "Directed by" and "Written by" for movies (screenplay, writer, story and teleplay credits) and "Created by" for series, in the same layout as Studios: up to four names, otherwise three and "(N more)". The new labels are in every language; the non-English ones would benefit from a native speaker's check.
+
 ## 0.35.3
 
 ### Fixed: Movies and Series lost their place after opening a title further down

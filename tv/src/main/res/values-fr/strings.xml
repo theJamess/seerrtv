@@ -209,6 +209,8 @@
     <!-- Media Info Table Strings -->
     <string name="mediaInfoTable_budget">Budget</string>
     <string name="mediaInfoTable_currentlyStreamingOn">Actuellement en streaming sur</string>
+    <string name="mediaInfoTable_createdBy">Créée par</string>
+    <string name="mediaInfoTable_directedBy">Réalisé par</string>
     <string name="mediaInfoTable_firstAirDate">Date de Première Diffusion</string>
     <string name="mediaInfoTable_lastAirDate">Date de Dernière Diffusion</string>
     <string name="mediaInfoTable_more">plus</string>
@@ -227,6 +229,7 @@
     <string name="mediaInfoTable_status">Statut</string>
     <string name="mediaInfoTable_studios">Studios</string>
     <string name="mediaInfoTable_tmdbRating">Note de TMDB</string>
+    <string name="mediaInfoTable_writtenBy">Écrit par</string>
     <!-- Person Screen Strings -->
     <string name="personScreen_alsoKnownAs">Aussi Connu Sous</string>
     <string name="personScreen_born">Né(e)</string>
