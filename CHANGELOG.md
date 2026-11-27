@@ -16,6 +16,9 @@
 - **Root cause** – Seerr checks `sortBy` against a separate list for movies and series and quietly falls back to popularity for anything else. The title sort sent `original_title`, which is on the movie list only. The Networks filter sent `with_networks`, which isn't a Seerr parameter, and Seerr rejects requests with parameters it doesn't know. The movie release date sort used `release_date`, which orders by any regional release, while the cards and the date filter use the primary release date.
 
 - **Fix** – Series sort by title with `original_name`. The Networks filter sends Seerr's `network` id and, like Studios, takes one network, because that is what Seerr accepts. Movies sort by `primary_release_date`. `SortOptionSeerrKeysTest` checks every offered sort against Seerr's lists.
+### Added: Who directed and wrote a movie, and who created a series
+
+- **Change** – The details screen's info table now lists "Directed by" and "Written by" for movies (screenplay, writer, story and teleplay credits) and "Created by" for series, in the same layout as Studios: up to four names, otherwise three and "(N more)". The new labels are in every language; the non-English ones would benefit from a native speaker's check.
 
 ## 0.35.3
 

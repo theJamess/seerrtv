@@ -15,10 +15,10 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import ca.devmesh.seerrtv.model.Credits
 import ca.devmesh.seerrtv.model.MediaDetails
 import ca.devmesh.seerrtv.model.MediaType
 import ca.devmesh.seerrtv.model.Network
-import ca.devmesh.seerrtv.model.ProductionCompany
 import ca.devmesh.seerrtv.model.Provider
 import ca.devmesh.seerrtv.R
 import ca.devmesh.seerrtv.util.CommonUtil
@@ -48,6 +48,13 @@ private fun getMovieReleaseDatesByType(mediaDetails: MediaDetails, region: Strin
         dateForType(RELEASE_TYPE_PHYSICAL)
     )
 }
+
+private val DIRECTOR_JOBS = setOf("Director")
+private val WRITER_JOBS = setOf("Screenplay", "Writer", "Story", "Teleplay")
+
+/** Names of the crew credited with any of [jobs], in billing order, each person once. */
+internal fun crewNames(credits: Credits, jobs: Set<String>): List<String> =
+    credits.crew.filter { it.job in jobs }.distinctBy { it.id }.map { it.name }
 
 @Composable
 fun MediaInfoTable(
@@ -184,6 +191,11 @@ private fun TvInfoRows(mediaDetails: MediaDetails, locale: Locale) {
     mediaDetails.originalTitle?.let { InfoRow(stringResource(R.string.mediaInfoTable_originalTitle), it) }
     InfoRow(stringResource(R.string.mediaInfoTable_status), mediaDetails.status)
     HorizontalDivider(color = Color.Gray, thickness = 1.dp)
+    val creators = mediaDetails.createdBy.orEmpty().distinctBy { it.id }.map { it.name }
+    if (creators.isNotEmpty()) {
+        NamesInfoRow(stringResource(R.string.mediaInfoTable_createdBy), creators)
+        HorizontalDivider(color = Color.Gray, thickness = 1.dp)
+    }
     InfoRow(stringResource(R.string.mediaInfoTable_numberOfSeasons), mediaDetails.numberOfSeasons.toString())
     HorizontalDivider(color = Color.Gray, thickness = 1.dp)
     InfoRow(stringResource(R.string.mediaInfoTable_numberOfEpisodes), mediaDetails.numberOfEpisodes.toString())
@@ -205,6 +217,11 @@ private fun MovieInfoRows(
 ) {
     InfoRow(stringResource(R.string.mediaInfoTable_status), mediaDetails.status)
     HorizontalDivider(color = Color.Gray, thickness = 1.dp)
+    val directors = crewNames(mediaDetails.credits, DIRECTOR_JOBS)
+    val writers = crewNames(mediaDetails.credits, WRITER_JOBS)
+    if (directors.isNotEmpty()) NamesInfoRow(stringResource(R.string.mediaInfoTable_directedBy), directors)
+    if (writers.isNotEmpty()) NamesInfoRow(stringResource(R.string.mediaInfoTable_writtenBy), writers)
+    if (directors.isNotEmpty() || writers.isNotEmpty()) HorizontalDivider(color = Color.Gray, thickness = 1.dp)
     val (theatricalDate, digitalDate, physicalDate) = getMovieReleaseDatesByType(mediaDetails, releaseDateRegion)
     val hasReleaseDates = theatricalDate != null || digitalDate != null || physicalDate != null
     if (hasReleaseDates) {
@@ -223,7 +240,7 @@ private fun MovieInfoRows(
     }
     InfoRow(stringResource(R.string.mediaInfoTable_productionCountry), mediaDetails.productionCountries.firstOrNull()?.name ?: "")
     HorizontalDivider(color = Color.Gray, thickness = 1.dp)
-    StudiosInfoRow(mediaDetails.productionCompanies)
+    NamesInfoRow(stringResource(R.string.mediaInfoTable_studios), mediaDetails.productionCompanies.map { it.name })
     val watchProviders = mediaDetails.watchProviders
     if (watchProviders.isNotEmpty()) {
         val usProviders = watchProviders.find { it.iso_3166_1 == "US" }
@@ -236,14 +253,14 @@ private fun MovieInfoRows(
 }
 
 @Composable
-private fun StudiosInfoRow(studios: List<ProductionCompany>) {
+private fun NamesInfoRow(label: String, names: List<String>) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
             .padding(vertical = 4.dp)
     ) {
         Text(
-            text = stringResource(R.string.mediaInfoTable_studios),
+            text = label,
             fontWeight = FontWeight.Bold,
             modifier = Modifier.weight(1f),
             color = Color.White
@@ -251,29 +268,29 @@ private fun StudiosInfoRow(studios: List<ProductionCompany>) {
         Spacer(modifier = Modifier.width(5.dp))
         Column(modifier = Modifier.weight(1f)) {
             when {
-                studios.isEmpty() -> Text(
+                names.isEmpty() -> Text(
                     text = stringResource(R.string.mediaInfoTable_notApplicable),
                     color = Color.White
                 )
 
-                studios.size <= 4 -> {
-                    studios.forEach { studio ->
+                names.size <= 4 -> {
+                    names.forEach { name ->
                         Text(
-                            text = studio.name,
+                            text = name,
                             color = Color.White
                         )
                     }
                 }
 
                 else -> {
-                    studios.take(3).forEach { studio ->
+                    names.take(3).forEach { name ->
                         Text(
-                            text = studio.name,
+                            text = name,
                             color = Color.White
                         )
                     }
                     Text(
-                        text = "(${studios.size - 3} ${stringResource(R.string.mediaInfoTable_more)})",
+                        text = "(${names.size - 3} ${stringResource(R.string.mediaInfoTable_more)})",
                         color = Color.White,
                         fontStyle = FontStyle.Italic,
                         modifier = Modifier.padding(top = 4.dp)

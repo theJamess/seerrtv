@@ -217,6 +217,8 @@
     <!-- Media Info Table Strings -->
     <string name="mediaInfoTable_budget">Бюджет</string>
     <string name="mediaInfoTable_currentlyStreamingOn">Сейчас доступно на</string>
+    <string name="mediaInfoTable_createdBy">Создатели</string>
+    <string name="mediaInfoTable_directedBy">Режиссура</string>
     <string name="mediaInfoTable_firstAirDate">Дата премьеры</string>
     <string name="mediaInfoTable_lastAirDate">Дата последнего эфира</string>
     <string name="mediaInfoTable_more">ещё</string>
@@ -235,6 +237,7 @@
     <string name="mediaInfoTable_status">Статус</string>
     <string name="mediaInfoTable_studios">Студии</string>
     <string name="mediaInfoTable_tmdbRating">Рейтинг TMDB</string>
+    <string name="mediaInfoTable_writtenBy">Сценарий</string>
     
     <!-- Person Screen Strings -->
     <string name="personScreen_alsoKnownAs">Также известен как</string>

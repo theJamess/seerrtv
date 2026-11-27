@@ -209,6 +209,8 @@
     <!-- Media Info Table Strings -->
     <string name="mediaInfoTable_budget">予算</string>
     <string name="mediaInfoTable_currentlyStreamingOn">現在配信中：</string>
+    <string name="mediaInfoTable_createdBy">クリエイター</string>
+    <string name="mediaInfoTable_directedBy">監督</string>
     <string name="mediaInfoTable_firstAirDate">初回放送日</string>
     <string name="mediaInfoTable_lastAirDate">最終放送日</string>
     <string name="mediaInfoTable_more">もっと</string>
@@ -227,6 +229,7 @@
     <string name="mediaInfoTable_status">ステータス</string>
     <string name="mediaInfoTable_studios">制作会社</string>
     <string name="mediaInfoTable_tmdbRating">TMDBの評価</string>
+    <string name="mediaInfoTable_writtenBy">脚本</string>
     <!-- Person Screen Strings -->
     <string name="personScreen_alsoKnownAs">別名</string>
     <string name="personScreen_born">生年月日</string>

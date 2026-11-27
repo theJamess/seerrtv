@@ -217,6 +217,8 @@
     <!-- Media Info Table Strings -->
     <string name="mediaInfoTable_budget">Költségvetés</string>
     <string name="mediaInfoTable_currentlyStreamingOn">Jelenleg elérhető itt</string>
+    <string name="mediaInfoTable_createdBy">Alkotta</string>
+    <string name="mediaInfoTable_directedBy">Rendezte</string>
     <string name="mediaInfoTable_firstAirDate">Első adás dátuma</string>
     <string name="mediaInfoTable_lastAirDate">Utolsó adás dátuma</string>
     <string name="mediaInfoTable_more">több</string>
@@ -235,6 +237,7 @@
     <string name="mediaInfoTable_status">Állapot</string>
     <string name="mediaInfoTable_studios">Stúdiók</string>
     <string name="mediaInfoTable_tmdbRating">TMDB értékelés</string>
+    <string name="mediaInfoTable_writtenBy">Írta</string>
 
     <!-- Person Screen Strings -->
     <string name="personScreen_alsoKnownAs">Más néven</string>
